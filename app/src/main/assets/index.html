@@ -21,7 +21,7 @@ section[hidden]{display:none}ul{list-style:none;margin:0;padding:0}
 </style></head><body>
 <style>
 header{background:var(--red);color:#fff}header svg{display:block;width:100%;height:clamp(150px,34vw,230px)}
-header .in{padding-block:4px 22px}header h1{font-size:clamp(32px,8vw,46px)}header p{margin-top:8px;color:#ffdcd5}
+header .in{padding-block:4px 22px}.kurz .in{display:none}.kurz svg{height:clamp(120px,26vw,180px)}header h1{font-size:clamp(32px,8vw,46px)}header p{margin-top:8px;color:#ffdcd5}
 </style>
 <header>
 <svg viewBox="0 0 800 230" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Würste hängen an einer Holzstange">
@@ -48,7 +48,7 @@ header .in{padding-block:4px 22px}header h1{font-size:clamp(32px,8vw,46px)}heade
 </div></section>
 <section id="p-angebot" hidden><div class="in">
 <style>.of li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line);align-items:center}.of .n{font-weight:500;font-size:18px}.st{display:flex;align-items:center;gap:6px}.st button{width:44px;padding:0;font-size:22px}.st output{min-width:62px;text-align:center;font-weight:500}.zet{background:var(--soft)}.zet li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}.sum{display:flex;justify-content:space-between;font:700 28px "Zilla Slab",Georgia,serif;border-top:2px solid;margin-top:10px;padding-top:10px}form{display:flex;gap:8px;margin-top:16px}input{flex:1;font:16px Ubuntu,sans-serif;min-height:44px;border:1px solid var(--mut);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink)}</style>
-<h2 id="at"></h2><p id="ag" style="margin:8px 0 16px"></p><ul class="of" id="of"></ul>
+<h2 id="at"></h2><p id="ag" style="margin:8px 0 16px"></p><ul class="of" id="of"></ul><p class="mut" style="margin-top:8px">Stand <span class="stand"></span>. Inoffizielle App, Angaben ohne Gewähr.</p>
 <h3 style="margin-top:26px">Woher das Fleisch kommt</h3><p id="ah" style="margin-top:8px"></p></div>
 <div class="zet"><div class="in"><h2>Einkaufszettel</h2><ul id="zl" style="margin-top:12px"></ul><div class="sum"><span>Summe</span><span id="sum"></span></div><p class="mut" id="sumh"></p>
 <form id="f"><input id="own" aria-label="Eigener Eintrag" placeholder="Eigener Eintrag" maxlength="60" autocomplete="off"><button class="pri">Dazu</button></form>
@@ -88,9 +88,9 @@ let S={q:{},own:[],wk:-1};try{const x=JSON.parse(localStorage.getItem('metzger-z
 const save=()=>{try{localStorage.setItem('metzger-zettel',JSON.stringify({q:S.q,own:S.own}))}catch(e){}};
 const men=(o,q)=>o.e=='100 g'?q*100+' g':q+' × '+o.e;
 $('wu').innerHTML=[70,150,235,322,405,492,575,660,742].map((x,i)=>i%3==2?`<path d="M${x} 28V58" stroke="#f3d9b8" stroke-width="3"/><rect x="${x-19}" y="54" width="38" height="${128+i*4}" rx="19" fill="url(#s)"/><path d="M${x-9} 72V${150+i*4}" stroke="#ef9482" stroke-width="5" stroke-linecap="round" opacity=".6"/><path d="M${x-19} 92h38M${x-19} 130h38" stroke="#f3d9b8" stroke-width="2"/>`:`<path d="M${x-24} 28Q${x-34} ${150+i%2*30} ${x} ${160+i%2*24}T${x+24} 28" fill="none" stroke="#4f0d10" stroke-width="27" stroke-linecap="round" transform="translate(5 5)" opacity=".5"/><path d="M${x-24} 28Q${x-34} ${150+i%2*30} ${x} ${160+i%2*24}T${x+24} 28" fill="none" stroke="${i%2?'#c9552f':'#d96a3d'}" stroke-width="25" stroke-linecap="round"/><path d="M${x-29} 48Q${x-34} ${120+i%2*30} ${x-12} ${148+i%2*24}" fill="none" stroke="#f7b188" stroke-width="5" stroke-linecap="round"/>`).join('');
-const TABS=[['heute','Heute','M3 11 12 4l9 7v9h-6v-6H9v6H3z'],['mittag','Mittag','M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 21v-8c-3 0-3-8 0-10z'],['angebot','Angebote','M4 4h8l9 9-8 8-9-9zM8 8h.01'],['laden','Läden','M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5'],['mehr','Mehr','M5 12h.01M12 12h.01M19 12h.01']];
+const TABS=[['angebot','Angebote','M4 4h8l9 9-8 8-9-9zM8 8h.01'],['heute','Heute','M3 11 12 4l9 7v9h-6v-6H9v6H3z'],['mittag','Mittag','M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 21v-8c-3 0-3-8 0-10z'],['laden','Läden','M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5'],['mehr','Mehr','M5 12h.01M12 12h.01M19 12h.01']];
 $('nav').innerHTML=TABS.map(([i,n,p])=>`<a href="#${i}" id="t-${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${n}</a>`).join('');
-const route=()=>{const h=TABS.some(t=>t[0]==location.hash.slice(1))?location.hash.slice(1):'heute';for(const[t]of TABS){$('p-'+t).hidden=t!=h;t==h?$('t-'+t).setAttribute('aria-current','page'):$('t-'+t).removeAttribute('aria-current')}document.querySelector('header').hidden=h!='heute';scrollTo(0,0)};
+const route=()=>{const h=TABS.some(t=>t[0]==location.hash.slice(1))?location.hash.slice(1):'angebot';for(const[t]of TABS){$('p-'+t).hidden=t!=h;t==h?$('t-'+t).setAttribute('aria-current','page'):$('t-'+t).removeAttribute('aria-current')}const k=document.querySelector('header');k.hidden=h!='heute'&&h!='angebot';k.className=h=='angebot'?'kurz':'';scrollTo(0,0)};
 const uhr=()=>{const{d,m}=now();$('gruss').textContent=m<660?'Guten Morgen':m<1080?'Grüß Gott':'Guten Abend';$('datum').textContent=lang(d)+'. Inoffizielle App zur Metzgerei Fastner.';
 $('status').innerHTML=LAD.map(l=>{const s=stat(l);return`<div><span>${esc(l.n)}</span><b>${s[0]}</b><span>${s[1]}</span></div>`}).join('');
 const g=menu(d),P=I.mittag.pause,zu=P&&d>=P.von&&d<=P.bis;$('mheute').textContent=g||(zu?'Die Küche hat geschlossen':'Heute kein Menü im Plan');
