@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <title>Fastner Ticker inoffiziell</title>
-<meta name="claude:search" content="Inoffizielle Handy-App zu einer Landmetzgerei: zeigt, welcher Laden gerade offen hat, den Mittagsplan je Woche, Angebote mit Preisen, Neuigkeiten und Kontakt. Angebote lassen sich auf einen Einkaufszettel setzen, der die Summe rechnet. Ochsenblutrot mit gezeichneten Würsten, Leiste mit fünf Reitern unten.">
+<meta name="claude:search" content="Inoffizielle Handy-App zu einer Landmetzgerei: zeigt, welcher Laden gerade offen hat, den Mittagsplan je Woche, Angebote mit Preisen, Neuigkeiten und Kontakt. Angebote lassen sich auf einen Einkaufszettel setzen, der die Summe rechnet. Dunkelbraun und helles Graubraun mit gezeichneten Würsten, Leiste mit fünf Reitern unten.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"Ubuntu";font-weight:400;src:url(ubuntu-400.woff2) format("woff2")}@font-face{font-family:"Ubuntu";font-weight:500;src:url(ubuntu-500.woff2) format("woff2")}@font-face{font-family:"Ubuntu";font-weight:700;src:url(ubuntu-700.woff2) format("woff2")}@font-face{font-family:"Zilla Slab";font-weight:700;src:url(zilla-700.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0b0b);--ink:light-dark(#2a1210,#fbeae6);--soft:light-dark(#f9e1dc,#3a1615);--mut:light-dark(#6d4a45,#d3aaa3);--red:#7a1518;--link:light-dark(#8f1a1d,#ffb3a6);--mus:#f4b92f;--line:light-dark(#e6c6bf,#5a2a28)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#282423);--ink:light-dark(#222,#ede9e8);--soft:light-dark(#ede9e8,#41241b);--mut:light-dark(#715045,#b8a7a2);--haupt:#4d2417;--link:light-dark(#4d2417,#dbd3d1);--hell:#cabdb9;--knopf:light-dark(#4d2417,#cabdb9);--knopft:light-dark(#fff,#2c2421);--titel:light-dark(#4d2417,#ede9e8);--fokus:light-dark(#947c74,#cabdb9);--line:light-dark(#dbd3d1,#5c372b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -13,35 +13,35 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Ubuntu,Tahoma,
 h1,h2,h3{font-family:"Zilla Slab",Rockwell,Georgia,serif;line-height:1.08;margin:0}h2{font-size:32px}h3{font-size:21px}p{margin:0}a{color:var(--link)}
 .in{max-width:760px;margin:auto;padding:24px 16px}
 button,.btn{font:500 16px Ubuntu,Tahoma,sans-serif;min-height:44px;border:0;border-radius:10px;padding:10px 16px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.pri{background:var(--mus);color:#2a1210}
-:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.pri{background:var(--knopf);color:var(--knopft)}main h2,main h3{color:var(--titel)}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
 .mut{color:var(--mut);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 section[hidden]{display:none}ul{list-style:none;margin:0;padding:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:var(--red);color:#fff}header svg{display:block;width:100%;height:clamp(150px,34vw,230px)}
-header .in{padding-block:4px 22px}.kurz .in{display:none}.kurz svg{height:clamp(120px,26vw,180px)}header h1{font-size:clamp(32px,8vw,46px)}header p{margin-top:8px;color:#ffdcd5}
+header{background:var(--haupt);color:#fff}header svg{display:block;width:100%;height:clamp(150px,34vw,230px)}
+header .in{padding-block:4px 22px}.kurz .in{display:none}.kurz svg{height:clamp(120px,26vw,180px)}header h1{font-size:clamp(32px,8vw,46px)}header p{margin-top:8px;color:#dbd3d1}
 </style>
 <header>
 <svg viewBox="0 0 800 230" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Würste hängen an einer Holzstange">
-<defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#e07a4b"/><stop offset="1" stop-color="#a83a24"/></linearGradient><linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#c4483a"/><stop offset="1" stop-color="#4f0d10"/></linearGradient></defs>
-<rect width="800" height="230" fill="#7a1518"/><path d="M0 0H800V92Q600 132 400 96T0 110Z" fill="#8f1d1f"/>
+<defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#e07a4b"/><stop offset="1" stop-color="#a83a24"/></linearGradient><linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#c4483a"/><stop offset="1" stop-color="#2c2421"/></linearGradient></defs>
+<rect width="800" height="230" fill="#4d2417"/><path d="M0 0H800V92Q600 132 400 96T0 110Z" fill="#5f3a2e"/>
 <rect y="20" width="800" height="17" fill="#d99a4e"/><rect y="31" width="800" height="6" fill="#a86a2c"/>
 <g id="wu"></g></svg>
 <div class="in"><h1 id="gruss">Guten Tag</h1><p id="datum"></p></div>
 </header>
 <main>
 <section id="p-heute">
-<style>.sh{background:var(--mus);color:#2a1210}.sh .in{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));padding-block:20px}.sh b{display:block;font-size:20px}.sh span{display:block;font-size:15px}.fact{display:grid;gap:26px}.big{font:700 26px/1.15 "Zilla Slab",Georgia,serif;margin:6px 0}.news li{padding:14px 0;border-top:1px solid var(--line)}.news b{display:block}</style>
+<style>.sh{background:var(--hell);color:#2c2421}.sh .in{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));padding-block:20px}.sh b{display:block;font-size:20px}.sh span{display:block;font-size:15px}.fact{display:grid;gap:26px}.big{font:700 26px/1.15 "Zilla Slab",Georgia,serif;margin:6px 0}.news li{padding:14px 0;border-top:1px solid var(--line)}.news b{display:block}</style>
 <div class="sh"><div class="in" id="status"></div></div>
 <div class="in fact"><div><h2>Mittagessen</h2><p class="big" id="mheute"></p><p class="mut" id="mnext"></p><div class="row"><a class="btn" href="#mittag">Ganzer Wochenplan</a></div></div>
 <div><h2>Neuigkeiten</h2><ul class="news" id="news" style="margin-top:14px"></ul><p class="mut">Stand <span class="stand"></span>. <a href="https://metzg-fastner.chayns.site/ticker">Aktueller Ticker auf der Website</a></p></div></div>
 </section>
 <section id="p-mittag" hidden><div class="in">
-<style>.wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.wk button{padding:8px 4px;font-size:15px}.wk [aria-pressed=true]{background:var(--red);color:#fff}.day{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}.day b{font:700 24px "Zilla Slab",Georgia,serif}.day.now{background:var(--soft);margin-inline:-16px;padding-inline:16px}.pr li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.pr b{white-space:nowrap}</style>
+<style>.wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}.wk button{padding:8px 4px;font-size:15px}.wk [aria-pressed=true]{background:var(--knopf);color:var(--knopft)}.day{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);align-items:baseline}.day b{font:700 24px "Zilla Slab",Georgia,serif}.day.now{background:var(--soft);margin-inline:-16px;padding-inline:16px}.pr li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.pr b{white-space:nowrap}</style>
 <h2 id="mt"></h2><p id="mz" style="margin-top:8px"></p>
-<p id="zu" style="background:var(--red);color:#fff;padding:14px 16px;border-radius:10px;margin-top:16px;font-weight:500"></p>
+<p id="zu" style="background:var(--haupt);color:#fff;padding:14px 16px;border-radius:10px;margin-top:16px;font-weight:500"></p>
 <div class="wk" id="wk"></div><ul id="days"></ul>
 <h3 style="margin:28px 0 10px">Täglich in Kohlstatt</h3><ul class="pr" id="imb"></ul>
 <p class="mut" id="mh" style="margin-top:12px"></p>
@@ -64,7 +64,7 @@ header .in{padding-block:4px 22px}.kurz .in{display:none}.kurz svg{height:clamp(
 <div><h3>Zu dieser App</h3><p>Privat gebaut und nicht von der Metzgerei Fastner betrieben. Alle Angaben stammen von ihrer Website, Stand <span class="stand"></span>, ohne Gewähr. Verbindlich ist nur, was die Metzgerei selbst sagt.</p><div class="row"><a class="btn" href="https://metzg-fastner.chayns.site/">Zur Website</a><a class="btn" href="https://metzg-fastner.chayns.site/impressum">Impressum der Metzgerei</a></div></div></div></div></section>
 </main>
 <script src="inhalt.js"></script>
-<style>nav{position:fixed;inset:auto 0 0;background:var(--red);padding-bottom:env(safe-area-inset-bottom,0px);z-index:2}nav div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}nav a{color:#ffdcd5;text-decoration:none;font-size:13px;display:grid;justify-items:center;gap:3px;padding:9px 0;min-height:60px}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav [aria-current]{color:var(--mus);font-weight:700}</style>
+<style>nav{position:fixed;inset:auto 0 0;background:var(--haupt);padding-bottom:env(safe-area-inset-bottom,0px);z-index:2}nav div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}nav a{color:#dbd3d1;text-decoration:none;font-size:13px;display:grid;justify-items:center;gap:3px;padding:9px 0;min-height:60px}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav [aria-current]{color:#fff;box-shadow:inset 0 4px var(--hell);font-weight:700}</style>
 <nav aria-label="Bereiche"><div id="nav"></div></nav>
 <script>
 {
@@ -87,7 +87,7 @@ const menu=d=>{for(const p of PLAN)for(let i=0;i<5;i++)if(add(p.von,i)==d)return
 let S={q:{},own:[],wk:-1};try{const x=JSON.parse(localStorage.getItem('metzger-zettel'));if(x)S={q:x.q||{},own:x.own||[],wk:-1}}catch(e){}
 const save=()=>{try{localStorage.setItem('metzger-zettel',JSON.stringify({q:S.q,own:S.own}))}catch(e){}};
 const men=(o,q)=>o.e=='100 g'?q*100+' g':q+' × '+o.e;
-$('wu').innerHTML=[70,150,235,322,405,492,575,660,742].map((x,i)=>i%3==2?`<path d="M${x} 28V58" stroke="#f3d9b8" stroke-width="3"/><rect x="${x-19}" y="54" width="38" height="${128+i*4}" rx="19" fill="url(#s)"/><path d="M${x-9} 72V${150+i*4}" stroke="#ef9482" stroke-width="5" stroke-linecap="round" opacity=".6"/><path d="M${x-19} 92h38M${x-19} 130h38" stroke="#f3d9b8" stroke-width="2"/>`:`<path d="M${x-24} 28Q${x-34} ${150+i%2*30} ${x} ${160+i%2*24}T${x+24} 28" fill="none" stroke="#4f0d10" stroke-width="27" stroke-linecap="round" transform="translate(5 5)" opacity=".5"/><path d="M${x-24} 28Q${x-34} ${150+i%2*30} ${x} ${160+i%2*24}T${x+24} 28" fill="none" stroke="${i%2?'#c9552f':'#d96a3d'}" stroke-width="25" stroke-linecap="round"/><path d="M${x-29} 48Q${x-34} ${120+i%2*30} ${x-12} ${148+i%2*24}" fill="none" stroke="#f7b188" stroke-width="5" stroke-linecap="round"/>`).join('');
+$('wu').innerHTML=[70,150,235,322,405,492,575,660,742].map((x,i)=>i%3==2?`<path d="M${x} 28V58" stroke="#f3d9b8" stroke-width="3"/><rect x="${x-19}" y="54" width="38" height="${128+i*4}" rx="19" fill="url(#s)"/><path d="M${x-9} 72V${150+i*4}" stroke="#ef9482" stroke-width="5" stroke-linecap="round" opacity=".6"/><path d="M${x-19} 92h38M${x-19} 130h38" stroke="#f3d9b8" stroke-width="2"/>`:`<path d="M${x-24} 28Q${x-34} ${150+i%2*30} ${x} ${160+i%2*24}T${x+24} 28" fill="none" stroke="#2c2421" stroke-width="27" stroke-linecap="round" transform="translate(5 5)" opacity=".5"/><path d="M${x-24} 28Q${x-34} ${150+i%2*30} ${x} ${160+i%2*24}T${x+24} 28" fill="none" stroke="${i%2?'#c9552f':'#d96a3d'}" stroke-width="25" stroke-linecap="round"/><path d="M${x-29} 48Q${x-34} ${120+i%2*30} ${x-12} ${148+i%2*24}" fill="none" stroke="#f7b188" stroke-width="5" stroke-linecap="round"/>`).join('');
 const TABS=[['angebot','Angebote','M4 4h8l9 9-8 8-9-9zM8 8h.01'],['heute','Heute','M3 11 12 4l9 7v9h-6v-6H9v6H3z'],['mittag','Mittag','M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 21v-8c-3 0-3-8 0-10z'],['laden','Läden','M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5'],['mehr','Mehr','M5 12h.01M12 12h.01M19 12h.01']];
 $('nav').innerHTML=TABS.map(([i,n,p])=>`<a href="#${i}" id="t-${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>${n}</a>`).join('');
 const route=()=>{const h=TABS.some(t=>t[0]==location.hash.slice(1))?location.hash.slice(1):'angebot';for(const[t]of TABS){$('p-'+t).hidden=t!=h;t==h?$('t-'+t).setAttribute('aria-current','page'):$('t-'+t).removeAttribute('aria-current')}const k=document.querySelector('header');k.hidden=h!='heute'&&h!='angebot';k.className=h=='angebot'?'kurz':'';scrollTo(0,0)};
